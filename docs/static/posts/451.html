@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ML Underhood — пост #451</title>
+  <meta name="description" content=" Открываем BrowseComp-RU — новый бенчмарк для оценки поисковых агентов   На Хабре вышла  статья  о нашем новом бенчмарке, который оценивает поисковых агентов. В отличие от уже классического BrowseComp" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+
+  <link rel="canonical" href="https://ml-brand.github.io/MLunderhood/static/posts/451.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="ML Underhood — пост #451" />
+  <meta property="og:description" content=" Открываем BrowseComp-RU — новый бенчмарк для оценки поисковых агентов   На Хабре вышла  статья  о нашем новом бенчмарке, который оценивает поисковых агентов. В отличие от уже классического BrowseComp" />
+  <meta property="og:image" content="https://ml-brand.github.io/MLunderhood/assets/media/thumbs/451_480.webp" />
+  <meta property="og:image:alt" content="ML Underhood" />
+  <meta property="article:published_time" content="2026-12-15T09:50:56+00:00" />
+  <meta property="article:author" content="ML Underhood" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ml-brand.github.io/MLunderhood/assets/media/thumbs/451_480.webp" />
+  <link rel="stylesheet" href="../../style.css" />
+  <script src="../../metrika.js"></script>
+</head>
+<body data-index-href="../index.html">
+  <header class="header">
+    <div class="container">
+      <div class="title-grid single-title">
+        <a class="grid-avatar" href="#" target="_blank" rel="noopener">
+          <img id="channelAvatar" class="channel-avatar" src="../../assets/channel_avatar.jpg" alt="Аватар канала"  />
+        </a>
+        <div class="grid-main">
+          <div class="title-head">
+            <a class="back-link" href="../index.html">← Ко всем постам</a>
+            <a class="badge-chip" id="siteTitleWrap" href="#" target="_blank" rel="noopener"><h1 id="siteTitle">ML Underhood</h1></a>
+            <div class="hero-actions">
+              <a id="subscribeBtn" class="subscribe-btn" href="https://t.me/+pMU3hEMtRO5jMzQy" target="_blank" rel="noopener" >Подписаться</a>
+              <a class="icon-btn" href="../../post.html?id=451" aria-label="Открыть динамическую страницу поста">↺</a>
+              <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div id="promoBanner" class="promo-banner" hidden>
+    <div class="container promo-inner">
+      <span class="promo-text"><a href="https://t.me/addlist/5NH3RoVejEI1MGEy">Подпишись на все наши ML каналы. Они классные, отвечаем!</a></span>
+      <button id="promoClose" class="promo-close" type="button" aria-label="Скрыть плашку">×</button>
+    </div>
+  </div>
+  
+
+  <main class="container single-page">
+    <article id="postContainer" class="post post-page" data-post-id="451">
+      <div class="post-header">
+        <div class="right"><span class="post-date" data-iso-date="2026-12-15T09:50:56+00:00">2026-12-15 09:50 UTC</span></div>
+      </div>
+      <div class="post-body"><strong>Открываем BrowseComp-RU — новый бенчмарк для оценки поисковых агентов</strong><br><br>На Хабре вышла <a href="https://habr.com/ru/companies/yandex/articles/1119812/" rel="nofollow noopener noreferrer">статья</a> о нашем новом бенчмарке, который оценивает поисковых агентов. В отличие от уже классического BrowseComp, наша версия ориентирована на работу с российским контекстом. Кратко расскажем, из чего состоит <a href="https://huggingface.co/datasets/yandex/BrowseComp-RU" rel="nofollow noopener noreferrer">BrowseComp-RU</a> и как для него отбирали вопросы. <br><br>Вообще, локальные адаптации BrowseCamp — не редкость: есть и корейская версия, и китайская. Они нужны, чтобы проверить, как агент справляется со спецэффическими для конкретной страны вопросами, потому что англоязычная версия бенчмарка такой возможности не даёт. Например, на выборке из оригинального BrowseComp Gemini верно ответила примерно на четыре вопроса из пяти. А на вопросах BrowseComp-RU с российским контекстом — лишь на один из четырёх.<br><br>Для BrowseComp-RU мы разработали методику, по которой агенты собирали факты, составляли из них вопросы и проверяли, насколько трудно найти ответ. Сначала с помощью моделей и эвристик мы выбирали малоизвестный объект. Он служил отправной точкой для поиска. <br><br>Отбором вопросов занимались 10 агентов. Первые четыре готовили подсказки, пятый — решал, что будет ответом и формулировал сам вопрос. Ещё один агент решал задачу, другой сверял его ответ с эталоном. Если ответ совпадал, мы смотрели по истории поиска, на каком шаге впервые появился правильный вариант. Среди решённых вопросов отбрасывали половину — те, где агент вышел на ответ раньше всего. Вторую половину давали другим агентам. Их ответы снова сверяли с эталоном. Если они тоже решали задачу, вопрос выбывал.<br><br>Десятый агент выяснял, понятно ли из условия, что нужно найти, даже если не знаешь, как мы связали исходные факты. Затем он сверял задуманный ответ с источниками и искал другой вариант, который тоже подходил под все подсказки.<br><br>Каждый вопрос, который прошёл все этапы автоматического отбора агентами, отправлялся к двум независимым AI-тренерам. Они сверяли подсказки с источниками, искали другие подходящие ответы и проверяли, не изменится ли верный ответ со временем. Затем разметчик-эксперт разбирал их замечания и решал, можно ли включить вопрос в бенчмарк, стоит ли уточнить формулировку или лучше исключить задачу.<br><br>Всего в BrowseComp-RU попал 321 вопрос, в 202 из которых условие, ответ или один из источников непосредственно связаны с Россией. С результатами разных моделей на бенчмарке вы можете ознакомиться в таблице выше, а ещё больше подробностей — в <a href="https://habr.com/ru/companies/yandex/articles/1119812/" rel="nofollow noopener noreferrer">статье</a> на Хабре. <br><br><a href="https://t.me/+59mQ5tDcUnc4OTRi" rel="nofollow noopener noreferrer">ML Underhood</a><div class="media"><img class="media-img" loading="lazy" src="../../assets/media/thumbs/451_480.webp" srcset="../../assets/media/thumbs/451_480.webp 480w, ../../assets/media/451.jpg 1200w" sizes="(max-width: 768px) 100vw, 800px" alt="" data-post-id="451" data-image-index="0" /></div></div>
+      <div class="actions">
+        <span>988 просмотров · 19 реакций</span>
+        <span class="action-links"><a href="https://t.me/MLunderhood/451" target="_blank" rel="noopener">Открыть в Telegram</a> · <a href="../index.html">К списку постов</a> · <a href="./451.html">Ссылка на этот пост</a></span>
+      </div>
+    </article>
+
+    <div class="pager single-nav">
+      <a id="prevPost" class="nav-link disabled" href="#" style="visibility:hidden">← Более новый</a>
+      <a id="nextPost" class="nav-link" href="./447.html" style="visibility:visible">Более старый →</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>based on <a href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">tg-to-gh-pages</a> (created by <a href="https://github.com/ml-brand" target="_blank" rel="noopener">ML Brand</a>)</span>
+        <a id="repoLink" href="https://github.com/ml-brand/tg-to-gh-pages" target="_blank" rel="noopener">Do the same with your channel.</a>
+        <span class="footer-links">
+          static copy ·
+          <a href="../../feed.xml" target="_blank" rel="noopener">RSS</a> ·
+          <a href="../../atom.xml" target="_blank" rel="noopener">Atom</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.__STATIC_POSTS = [{"id": 451, "media": [{"kind": "photo", "path": "../../assets/media/451.jpg", "thumb": "../../assets/media/thumbs/451_480.webp", "size": 116997, "mime": "image/jpeg", "name": null}]}];
+    window.__STATIC_META = {"title": "ML Underhood", "username": "MLunderhood", "channel": "MLunderhood", "last_sync_utc": "2026-12-16T01:36:17Z", "posts_count": 178, "last_seen_message_id": 451, "stats": {"new": 262, "updated": 69, "media_downloaded": 262}, "avatar": "assets/channel_avatar.jpg", "meta_schema_version": "1.0.0", "posts_schema_version": "1.0.0"};
+  </script>
+  <script src="../../common.js"></script>
+  <script src="../../static.js"></script>
+</body>
+</html>
